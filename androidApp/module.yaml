@@ -1,0 +1,15 @@
+product: android/app
+
+dependencies:
+  - //shared
+  - $libs.androidx.activity.compose
+  - $compose.preview
+  - $compose.uiTooling
+
+settings:
+  compose: enabled
+  android:
+    compileSdk:
+      minorApiLevel: 1
+    namespace: com.davi.dev.gemmasenpai
+    applicationId: com.davi.dev.gemmasenpai
