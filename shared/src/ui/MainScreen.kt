@@ -13,14 +13,17 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeContentPadding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AssistChip
+import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -28,7 +31,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
@@ -77,6 +79,8 @@ private fun rememberProcessor(generation: Int): A2uiMessageProcessor {
                     // The back-end sends no video/audio.
                     video = MaterialA2uiBasicCatalogV1Defaults.video { _, _, _ -> },
                     audioPlayer = MaterialA2uiBasicCatalogV1Defaults.audioPlayer { _, _, _, _ -> },
+                    card = StyledCard,
+                    button = StyledButton,
                     functions = functions,
                 ),
             ),
@@ -108,7 +112,7 @@ fun MainScreen(vm: MainViewModel) {
                 Status.Empty -> Centered { Text("Nada encontrado. Tente outro pedido.") }
                 Status.Error -> Centered {
                     Text("Não foi possível carregar as recomendações.")
-                    Button(onClick = vm::send) { Text("Tentar de novo") }
+                    Button(onClick = vm::send, shape = AppStyle.shape, elevation = AppStyle.buttonElevation()) { Text("Tentar de novo") }
                 }
                 Status.Loading -> Centered { CircularProgressIndicator() }
                 Status.Content -> Surfaces(processor)
@@ -129,9 +133,14 @@ fun MainScreen(vm: MainViewModel) {
                     tint = if (voice.listening) MaterialTheme.colorScheme.error else LocalContentColor.current,
                 )
             }
-            FilledIconButton(onClick = vm::send, enabled = state.prompt.isNotBlank()) {
-                Icon(SendHorizontalIcon, contentDescription = "Enviar")
-            }
+            Button(
+                onClick = vm::send,
+                enabled = state.prompt.isNotBlank(),
+                modifier = Modifier.size(48.dp),
+                shape = AppStyle.shape,
+                elevation = AppStyle.buttonElevation(),
+                contentPadding = PaddingValues(0.dp),
+            ) { Icon(SendHorizontalIcon, contentDescription = "Enviar") }
         }
     }
 
@@ -166,7 +175,14 @@ private fun StreamingSheet(sheet: Sheet, onDismiss: () -> Unit) {
                         Text("Sem informação de streaming no Brasil")
                     } else {
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            sheet.info.streaming.forEach { AssistChip(onClick = {}, label = { Text(it) }) }
+                            sheet.info.streaming.forEach { AssistChip(
+                                onClick = {},
+                                label = { Text(it) },
+                                shape = AppStyle.shape,
+                                border = null,
+                                colors = AssistChipDefaults.assistChipColors(containerColor = MaterialTheme.colorScheme.surface),
+                                elevation = AssistChipDefaults.assistChipElevation(elevation = 4.dp),
+                            ) }
                         }
                     }
                 }
