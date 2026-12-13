@@ -45,7 +45,7 @@ Endpoints esperados:
 
 O botão com `action.event.name == "detalhes_streaming"` chama o segundo endpoint a partir do app, já que o back-end não tem rota de ação.
 
-Para HTTP local, o Android usa `usesCleartextTraffic` e o iOS usa `NSAllowsLocalNetworking` (ATS). No Android 17 (API 37), conectar em endereços de rede local (como `10.0.2.2`) exige a permissão de runtime `ACCESS_LOCAL_NETWORK`: sem ela a conexão dá timeout. O app a declara no manifest e a pede ao abrir (`MainActivity`).
+Para HTTP local, o Android usa um `network_security_config` que libera HTTP só para `10.0.2.2` e `localhost` (todo o resto exige HTTPS), e o iOS usa `NSAllowsLocalNetworking` (ATS). No Android 17 (API 37), conectar em endereços de rede local (como `10.0.2.2`) exige a permissão de runtime `ACCESS_LOCAL_NETWORK`: sem ela a conexão dá timeout. O app a declara no manifest e a pede ao abrir (`MainActivity`).
 
 O cliente usa timeouts longos (180 s) porque o back-end pode demorar para enviar o primeiro evento.
 
@@ -71,7 +71,7 @@ O `MockEngine` do Ktor não anuncia suporte a SSE, então o transporte SSE em si
 
 ## Limitações conhecidas
 
-- `usesCleartextTraffic` está ativo em todos os builds, não só no debug.
+- O HTTP em texto puro está liberado só para `10.0.2.2` e `localhost`, mas essa config também vai no build de release. Troque a `baseUrl` por HTTPS antes de publicar.
 - O processador A2UI é recriado a cada envio.
 - A lib a2ui-kmp está em alpha.
 - Verificado em um emulador Android 17 contra o back-end local: busca, cards com imagem e bottom sheet de streaming. O iOS só foi compilado e testado, não executado no simulador.
