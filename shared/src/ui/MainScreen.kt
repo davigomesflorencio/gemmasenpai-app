@@ -28,9 +28,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
+import androidx.compose.material3.FilledIconButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.a2ui.A2uiSurface
 import androidx.compose.material3.a2ui.catalog.A2uiImageRenderer
 import androidx.compose.material3.a2ui.catalog.MaterialA2uiBasicCatalogV1Defaults
@@ -121,11 +122,16 @@ fun MainScreen(vm: MainViewModel) {
                 singleLine = true,
                 placeholder = { Text("Ex.: cyberpunk curtos", maxLines = 1) },
             )
-            TextButton(
-                onClick = voice::toggle,
-                modifier = Modifier.semantics { contentDescription = if (voice.listening) "Parar de ouvir" else "Buscar por voz" },
-            ) { Text(if (voice.listening) "⏹" else "🎤") }
-            Button(onClick = vm::send, enabled = state.prompt.isNotBlank()) { Text("Enviar") }
+            IconButton(onClick = voice::toggle) {
+                Icon(
+                    MicIcon,
+                    contentDescription = if (voice.listening) "Parar de ouvir" else "Buscar por voz",
+                    tint = if (voice.listening) MaterialTheme.colorScheme.error else LocalContentColor.current,
+                )
+            }
+            FilledIconButton(onClick = vm::send, enabled = state.prompt.isNotBlank()) {
+                Icon(SendHorizontalIcon, contentDescription = "Enviar")
+            }
         }
     }
 
