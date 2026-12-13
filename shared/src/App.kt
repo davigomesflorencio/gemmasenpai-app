@@ -1,6 +1,6 @@
 package com.davi.dev.gemmasenpai
 
-import androidx.compose.material3.MaterialTheme
+import com.davi.dev.gemmasenpai.ui.AppTheme
 import androidx.compose.runtime.Composable
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil3.ImageLoader
@@ -24,7 +24,7 @@ fun App() {
     setSingletonImageLoaderFactory { ctx ->
         ImageLoader.Builder(ctx).components { add(KtorNetworkFetcherFactory(http)) }.build()
     }
-    MaterialTheme {
+    AppTheme {
         val vm = viewModel { MainViewModel(A2uiSseClient(http, baseUrl), AnimeApi(http, baseUrl)) }
         MainScreen(vm)
     }

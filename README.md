@@ -34,6 +34,7 @@ Versões ficam em [`libs.versions.toml`](./libs.versions.toml) e nos `module.yam
 - Ktor Client (SSE, content negotiation, kotlinx.serialization). Engines: OkHttp no Android e Darwin no iOS.
 - Coil 3 para imagens.
 - `androidx.lifecycle` ViewModel multiplataforma.
+- Fonte [PT Sans](https://fonts.google.com/specimen/PT+Sans) (Regular e Bold) empacotada como recurso do Compose, sob a licença OFL (veja [`licenses/`](./licenses)). A lib `ui-text-google-fonts` só existe no Android, por isso a fonte vai dentro do app.
 
 A lib a2ui-kmp exige Compose 1.13, Kotlin 2.4 e `compileSdk` 37.1 no Android, por isso esses valores estão fixados no projeto.
 

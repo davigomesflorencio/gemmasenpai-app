@@ -7,6 +7,7 @@ dependencies:
   - $compose.foundation
   - $compose.material3
   - $compose.ui
+  - $compose.components.resources
   - $compose.hotReload.runtimeApi
   - $libs.androidx.lifecycle.viewmodel.compose
   - $libs.androidx.lifecycle.runtime.compose
@@ -36,3 +37,5 @@ settings:
   compose:
     enabled: true
     version: 1.13.0
+    resources:
+      packageName: com.davi.dev.gemmasenpai.resources
