@@ -1,4 +1,4 @@
-![GemmaSenpai](docs/banner.png)
+![GemmaSenpai](docs/banner-v2.png)
 
 # GemmaSenpai
 
@@ -10,9 +10,11 @@ Não há lógica de LLM no aparelho: o Gemma roda no back-end.
 
 ## Telas
 
-| Android | iOS |
-|---|---|
-| <img src="docs/screenshot-android.png" width="280"> | <img src="docs/screenshot-ios.png" width="280"> |
+| Claro | Escuro | Onde assistir |
+|---|---|---|
+| <img src="docs/screenshot-android-light.png" width="240"> | <img src="docs/screenshot-android-dark.png" width="240"> | <img src="docs/screenshot-android-streaming.png" width="240"> |
+
+Capturas do Android (Pixel 9). Não há capturas novas do iOS.
 
 ## Estrutura
 
