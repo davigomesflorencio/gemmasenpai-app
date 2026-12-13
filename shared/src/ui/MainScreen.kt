@@ -18,9 +18,11 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeContentPadding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
@@ -46,6 +48,9 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.davi.dev.gemmasenpai.catalogFunctions
@@ -94,6 +99,10 @@ private fun rememberProcessor(generation: Int): A2uiMessageProcessor {
 fun MainScreen(vm: MainViewModel) {
     val state by vm.state.collectAsState()
     val processor = rememberProcessor(state.generation)
+    val keyboard = LocalSoftwareKeyboardController.current
+    val focus = LocalFocusManager.current
+    // Close the keyboard so the results are visible, then search.
+    val submit = { keyboard?.hide(); focus.clearFocus(); vm.send() }
     val voice = rememberVoiceInput(vm::search)
 
     LaunchedEffect(processor) {
@@ -105,7 +114,7 @@ fun MainScreen(vm: MainViewModel) {
         }
     }
 
-    Column(Modifier.fillMaxSize().safeContentPadding().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(Modifier.fillMaxSize().safeDrawingPadding().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Box(Modifier.weight(1f).fillMaxWidth()) {
             when (state.status) {
                 Status.Idle -> Centered { Text("Peça uma recomendação de anime.") }
@@ -125,9 +134,11 @@ fun MainScreen(vm: MainViewModel) {
                 modifier = Modifier.weight(1f),
                 singleLine = true,
                 shape = AppStyle.shape,
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                keyboardActions = KeyboardActions(onSearch = { if (state.prompt.isNotBlank()) submit() }),
                 placeholder = { Text("Ex.: cyberpunk curtos", maxLines = 1) },
             )
-            IconButton(onClick = voice::toggle) {
+            IconButton(onClick = { keyboard?.hide(); focus.clearFocus(); voice.toggle() }) {
                 Icon(
                     MicIcon,
                     contentDescription = if (voice.listening) "Parar de ouvir" else "Buscar por voz",
@@ -135,7 +146,7 @@ fun MainScreen(vm: MainViewModel) {
                 )
             }
             Button(
-                onClick = vm::send,
+                onClick = submit,
                 enabled = state.prompt.isNotBlank(),
                 modifier = Modifier.size(48.dp),
                 shape = AppStyle.shape,
