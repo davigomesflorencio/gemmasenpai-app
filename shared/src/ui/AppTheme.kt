@@ -1,5 +1,6 @@
 package com.davi.dev.gemmasenpai.ui
 
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
 import androidx.compose.runtime.Composable
@@ -11,7 +12,7 @@ import com.davi.dev.gemmasenpai.resources.pt_sans_bold
 import com.davi.dev.gemmasenpai.resources.pt_sans_regular
 import org.jetbrains.compose.resources.Font
 
-/** Material theme using PT Sans (bundled, OFL; see licenses/). */
+/** Material theme: logo colors (light/dark follow the system) and PT Sans (bundled, OFL; see licenses/). */
 @Composable
 fun AppTheme(content: @Composable () -> Unit) {
     val family = FontFamily(
@@ -39,5 +40,9 @@ fun AppTheme(content: @Composable () -> Unit) {
             )
         }
     }
-    MaterialTheme(typography = typography, content = content)
+    MaterialTheme(
+        colorScheme = if (isSystemInDarkTheme()) DarkColors else LightColors,
+        typography = typography,
+        content = content,
+    )
 }
