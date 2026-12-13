@@ -45,6 +45,12 @@ class MainViewModel(private val chat: A2uiSseClient, private val api: AnimeApi) 
 
     fun onPrompt(text: String) = _state.update { it.copy(prompt = text) }
 
+    /** Spoken or otherwise ready-made query: fill the field and search right away. */
+    fun search(text: String) {
+        onPrompt(text)
+        send()
+    }
+
     fun send() {
         val prompt = _state.value.prompt.trim()
         if (prompt.isEmpty()) return
