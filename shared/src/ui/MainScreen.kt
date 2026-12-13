@@ -28,6 +28,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.material3.a2ui.A2uiSurface
 import androidx.compose.material3.a2ui.catalog.A2uiImageRenderer
 import androidx.compose.material3.a2ui.catalog.MaterialA2uiBasicCatalogV1Defaults
@@ -43,6 +46,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.davi.dev.gemmasenpai.catalogFunctions
+import com.davi.dev.gemmasenpai.rememberVoiceInput
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -85,6 +89,7 @@ private fun rememberProcessor(generation: Int): A2uiMessageProcessor {
 fun MainScreen(vm: MainViewModel) {
     val state by vm.state.collectAsState()
     val processor = rememberProcessor(state.generation)
+    val voice = rememberVoiceInput(vm::search)
 
     LaunchedEffect(processor) {
         val parser = A2uiMessageParser()
@@ -96,16 +101,6 @@ fun MainScreen(vm: MainViewModel) {
     }
 
     Column(Modifier.fillMaxSize().safeContentPadding().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedTextField(
-                value = state.prompt,
-                onValueChange = vm::onPrompt,
-                modifier = Modifier.weight(1f),
-                singleLine = true,
-                placeholder = { Text("Ex.: animes cyberpunk curtos") },
-            )
-            Button(onClick = vm::send, enabled = state.prompt.isNotBlank()) { Text("Enviar") }
-        }
         Box(Modifier.weight(1f).fillMaxWidth()) {
             when (state.status) {
                 Status.Idle -> Centered { Text("Peça uma recomendação de anime.") }
@@ -117,6 +112,20 @@ fun MainScreen(vm: MainViewModel) {
                 Status.Loading -> Centered { CircularProgressIndicator() }
                 Status.Content -> Surfaces(processor)
             }
+        }
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedTextField(
+                value = state.prompt,
+                onValueChange = vm::onPrompt,
+                modifier = Modifier.weight(1f),
+                singleLine = true,
+                placeholder = { Text("Ex.: cyberpunk curtos", maxLines = 1) },
+            )
+            TextButton(
+                onClick = voice::toggle,
+                modifier = Modifier.semantics { contentDescription = if (voice.listening) "Parar de ouvir" else "Buscar por voz" },
+            ) { Text(if (voice.listening) "⏹" else "🎤") }
+            Button(onClick = vm::send, enabled = state.prompt.isNotBlank()) { Text("Enviar") }
         }
     }
 

@@ -21,6 +21,7 @@ dependencies:
   - io.ktor:ktor-serialization-kotlinx-json
 
 dependencies@android:
+  - $libs.androidx.activity.compose
   - $compose.uiTooling
   - io.ktor:ktor-client-okhttp
 

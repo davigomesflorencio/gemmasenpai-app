@@ -51,6 +51,8 @@ Endpoints esperados:
 - `GET /chat?prompt=<texto>`: `text/event-stream`. Cada evento `data:` é uma mensagem A2UI v0.9 (`createSurface`, `updateComponents`). Em caso de falha vem `event: error`, e o app mostra uma mensagem com botão de tentar de novo.
 - `GET /animes/{id}/streaming?region=BR`: JSON com `title`, `score`, `streaming` etc. A lista `streaming` vazia significa "sem informação", não erro.
 
+A barra de busca fica na parte de baixo da tela, com um botão de microfone para falar o pedido: no Android abre o reconhecimento de voz do sistema (pt-BR) e no iOS usa `SFSpeechRecognizer` (toque de novo para parar). O texto reconhecido é enviado como busca.
+
 O botão com `action.event.name == "detalhes_streaming"` chama o segundo endpoint a partir do app, já que o back-end não tem rota de ação.
 
 Para HTTP local, o Android usa um `network_security_config` que libera HTTP só para `10.0.2.2` e `localhost` (todo o resto exige HTTPS), e o iOS usa `NSAllowsLocalNetworking` (ATS). No Android 17 (API 37), conectar em endereços de rede local (como `10.0.2.2`) exige a permissão de runtime `ACCESS_LOCAL_NETWORK`: sem ela a conexão dá timeout. O app a declara no manifest e a pede ao abrir (`MainActivity`).
@@ -81,5 +83,6 @@ O `MockEngine` do Ktor não anuncia suporte a SSE, então o transporte SSE em si
 
 - O HTTP em texto puro está liberado só para `10.0.2.2` e `localhost`, mas essa config também vai no build de release. Troque a `baseUrl` por HTTPS antes de publicar.
 - O processador A2UI é recriado a cada envio.
+- A busca por voz compila e o diálogo de voz do Android abre, mas o reconhecimento em si não foi testado (sem microfone nos emuladores). No iOS, negar a permissão de fala ou microfone não mostra mensagem.
 - A lib a2ui-kmp está em alpha.
 - Verificado em um emulador Android 17 contra o back-end local: busca, cards com imagem e bottom sheet de streaming. O iOS só foi compilado e testado, não executado no simulador.
