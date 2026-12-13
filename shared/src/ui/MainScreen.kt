@@ -124,6 +124,7 @@ fun MainScreen(vm: MainViewModel) {
                 onValueChange = vm::onPrompt,
                 modifier = Modifier.weight(1f),
                 singleLine = true,
+                shape = AppStyle.shape,
                 placeholder = { Text("Ex.: cyberpunk curtos", maxLines = 1) },
             )
             IconButton(onClick = voice::toggle) {
