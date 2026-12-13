@@ -1,3 +1,5 @@
+![GemmaSenpai](docs/banner.png)
+
 # GemmaSenpai
 
 App de animes em Kotlin Multiplatform + Compose Multiplatform (Android e iOS), construído com o [Kotlin Toolchain](https://kotlin-toolchain.org/dev/).
@@ -5,6 +7,12 @@ App de animes em Kotlin Multiplatform + Compose Multiplatform (Android e iOS), c
 O usuário digita um pedido em linguagem natural (ex.: "animes cyberpunk curtos"). O back-end devolve a interface em JSON [A2UI](https://a2ui.org) v0.9 por SSE, e o app renderiza esse JSON com componentes Material 3. O botão "Onde assistir" abre um bottom sheet com os streamings disponíveis no Brasil.
 
 Não há lógica de LLM no aparelho: o Gemma roda no back-end.
+
+## Telas
+
+| Android | iOS |
+|---|---|
+| <img src="docs/screenshot-android.png" width="280"> | <img src="docs/screenshot-ios.png" width="280"> |
 
 ## Estrutura
 
